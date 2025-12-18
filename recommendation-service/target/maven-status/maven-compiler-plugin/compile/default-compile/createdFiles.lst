@@ -1,0 +1,5 @@
+com\ma\games\catalog\kafka\UserRatedGameEvent.class
+com\ma\games\recommendation\RecommendationApplication.class
+com\ma\games\recommendation\config\KafkaConsumerConfig.class
+com\ma\games\recommendation\controller\RecommendationController.class
+com\ma\games\recommendation\kafka\UserRatedGameEvent.class

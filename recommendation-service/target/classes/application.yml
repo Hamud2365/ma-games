@@ -1,0 +1,35 @@
+server:
+  port: 8081  # Другой порт, чтобы не конфликтовать с Catalog Service
+
+spring:
+  application:
+    name: recommendation-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ma_games_db  # Можно использовать ту же БД или другую
+    username: ma_games_user
+    password: ma_games_password
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: true
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: recommendation-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+
+logging:
+  level:
+    org.springframework.kafka: DEBUG
+    com.ma.games.recommendation: DEBUG
